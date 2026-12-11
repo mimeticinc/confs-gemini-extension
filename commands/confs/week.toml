@@ -1,0 +1,5 @@
+description = "List curated AI & tech events happening this week in a city (e.g. /confs:week sf ai)"
+prompt = """
+Call the `get_this_week` tool on the `confs-ai` MCP server using the user's arguments: {{args}} (default to city="sf", vertical="ai" if none given).
+Group the best upcoming events by day, call out which ones require approval or are hosted by major AI labs / VCs, and include direct registration links and `.ics` calendar links.
+"""

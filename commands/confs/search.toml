@@ -1,0 +1,5 @@
+description = "Search Confs.ai events across 33 cities and 9 verticals (e.g. /confs:search robotics nyc)"
+prompt = """
+Call `search_events` on the `confs-ai` MCP server for: {{args}}.
+If the user mentions a city, vertical, host, venue, or date range (today, tomorrow, this-week, this-weekend, next-week, this-month), pass those as structured filters. Return clean cards with title, date/time, venue, approval status, registration link, and `.ics` link.
+"""

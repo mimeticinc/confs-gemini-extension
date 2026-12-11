@@ -1,7 +1,7 @@
 {
   "name": "confs-ai",
-  "version": "1.0.0",
-  "description": "Find curated AI, tech, founder, investor and growth events across 33 cities on Confs.ai, download .ics calendar invites, and submit or update event listings (zero auth).",
+  "version": "1.1.0",
+  "description": "Search curated AI, tech, founder, investor and growth events across 33 cities on Confs.ai, browse marquee conferences, download .ics calendar invites, and submit or update event listings (zero auth).",
   "mcpServers": {
     "confs-ai": {
       "httpUrl": "https://confs.ai/mcp"

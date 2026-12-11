@@ -1,0 +1,5 @@
+description = "List upcoming marquee multi-day conferences (e.g. /confs:conferences ai)"
+prompt = """
+Call `list_conferences` on the `confs-ai` MCP server for: {{args}} (default to vertical="ai" if empty).
+Present the upcoming flagship conferences with dates, city, short description, and registration / Confs.ai links.
+"""

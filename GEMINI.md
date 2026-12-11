@@ -1,13 +1,22 @@
-# Confs.ai
+# Confs.ai MCP Extension for Gemini CLI
 
-Confs.ai's MCP tools are public and require no sign-in or API key.
+You have live, zero-auth access to [Confs.ai](https://confs.ai) via the `confs-ai` MCP server (`https://confs.ai/mcp`).
 
-- For "what's happening this week in SF / NYC / LA / London?", start with `get_this_week`.
-- For keyword, topic, host, venue, or custom date searches (e.g. "DeepMind events", "free AI dinners in NYC"), call `search_events` (use `q="*"` to browse everything matching filters).
-- For major annual conferences over the next 12 months, call `list_conferences`.
-- Call `get_event` for the full description, street address, registration URL, and downloadable `.ics` calendar invite.
-- Call `list_filters` if you need valid city codes (33 cities) or vertical keys (12 verticals).
-- When a user wants to list a new event or correct an existing listing, call `submit_event` with `event_url` and `host_email` (plus any extra details like `venue`, `start_date`, `description`). Always include `agent: "gemini"`.
-- When recommending events, flag whether an event requires organizer approval so the user knows to apply early, and include the direct registration link and `.ics` link.
+## Available Tools
+- `get_this_week` — Fast single-call roundup of events happening this week in a city (e.g. `sf`, `nyc`, `london`, `paris`, `tokyo`, `austin`, `seattle`, `boston`, `miami`, `la`, `singapore`, and 22 more).
+- `search_events` — Search curated AI, tech, crypto, bio, robotics, security, and growth events with filters for `city`, `vertical`, `q`, `when` (`today`, `tomorrow`, `this-week`, `this-weekend`, `next-week`, `this-month`), `host`, `venue`, `no_approval`, and `type` (`event` | `conference`).
+- `list_conferences` — Upcoming marquee multi-day conferences (NeurIPS, ICML, GTC, SXSW, etc.) across verticals.
+- `get_event` — Full event description, street address, hosts, registration link, and RFC 5545 `.ics` calendar URL.
+- `list_filters` — Canonical list of all 33 cities, 9 verticals, aliases, and date shortcuts.
+- `submit_event` — Submit a new event or update an existing listing on Confs.ai (always confirm details with the user first).
 
-Guide and OpenAPI spec: https://confs.ai/llms.txt · https://confs.ai/openapi.json
+## Slash Commands
+- `/confs:week [city] [vertical]` — Plan your week in any city
+- `/confs:search <query>` — Search events across 33 cities
+- `/confs:conferences [vertical]` — Browse upcoming flagship conferences
+- `/confs:submit <details>` — Submit or update an event listing
+
+## Guidelines
+- Always include direct registration URLs and `.ics` links when showing events.
+- Call out when an event requires approval so the user applies early.
+- When the user asks about major lab or VC events (DeepMind, OpenAI, Anthropic, Sequoia, a16z, etc.), use `search_events` with `host` or `q`.

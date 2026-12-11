@@ -1,0 +1,6 @@
+description = "Submit or update an event listing on Confs.ai (zero auth)"
+prompt = """
+Help the user submit or update an event on Confs.ai using the `submit_event` MCP tool.
+User input: {{args}}
+Collect required fields (title, url, city, start_date in YYYY-MM-DD, start_time, vertical, description) if missing, confirm the details with the user before submitting, then call `submit_event` and return the live/submitted confirmation.
+"""
