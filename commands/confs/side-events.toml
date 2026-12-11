@@ -1,0 +1,5 @@
+description = "Find curated side events, dinners & afterparties around a major conference (e.g. /confs:side-events NeurIPS)"
+prompt = """
+Call `find_side_events` on the `confs-ai` MCP server for conference: {{args}} (default to "NeurIPS" if empty).
+Build a crisp day-by-day itinerary of side events, founder dinners, and afterparties during conference week, clearly flagging which ones require approval vs open RSVP, with direct registration URLs and `.ics` calendar links.
+"""
